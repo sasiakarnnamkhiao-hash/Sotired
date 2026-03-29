@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonioaey Payment</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f6 50%, #f0f7ff 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            color: #8c6b56;
+        }
+
+        /* --- เอฟเฟกต์ฟองสบู่พื้นหลัง (Soap Bubbles) --- */
+        .soap-bubble {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- กรอบแก้วใส (Glassmorphism) ตามภาพที่ 4 --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            box-shadow: 0 10px 30px rgba(244, 114, 182, 0.1);
+        }
+
+        .inner-glass {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+        }
+
+        /* --- เอฟเฟกต์ฟองตอนกดปุ่ม --- */
+        .pop-bubble {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: bubblePop 0.6s ease-out forwards;
+        }
+
+        @keyframes bubblePop {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(2) translateY(-30px); opacity: 0; }
+        }
+
+        .bounce-hover:hover {
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4 relative">
+
+    <script>
+        function createBackgroundBubbles() {
+            const bubbleCount = 15;
+            for (let i = 0; i < bubbleCount; i++) {
+                let bubble = document.createElement('div');
+                bubble.className = 'soap-bubble';
+                let size = Math.random() * 40 + 10 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = Math.random() * 8 + 7 + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(bubble);
+            }
+        }
+        window.addEventListener('load', createBackgroundBubbles);
+    </script>
+
+    <div id="toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-md text-pink-500 px-6 py-2 rounded-full shadow-lg transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none z-50 flex items-center gap-2 font-bold text-sm border border-pink-100">
+        ✨ คัดลอกสำเร็จ ✨
+    </div>
+
+    <div class="relative z-10 mb-8 w-full max-w-xs">
+        <div class="glass-card py-4 px-6 text-center border-pink-100">
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight text-brown-600">
+                Nonioaey <span class="text-pink-400">Payment</span>
+            </h1>
+            <div class="h-1 w-8 bg-pink-200 mx-auto mt-1 rounded-full"></div>
+        </div>
+    </div>
+
+    <div class="max-w-md w-full relative z-10 space-y-6">
+        
+        <div class="glass-card p-2 shadow-sm relative overflow-hidden">
+            <div class="absolute -top-1 -left-1 z-20">
+                <div class="w-8 h-8 bg-white/90 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm border border-pink-50 text-base">🎀</div>
+            </div>
+            
+            <img src="IMG_6900.jpeg" alt="Payment Info" class="w-full h-auto object-cover rounded-[22px] shadow-inner" onerror="this.src='https://placehold.co/600x600/ffffff/f472b6?text=IMG_6900.jpeg'">
+        </div>
+
+        <div class="glass-card px-5 py-6 shadow-sm space-y-5">
+            
+            <div class="inner-glass p-4 text-center">
+                <p class="text-[15px] font-bold text-brown-600 leading-relaxed">
+                    อย่าลืมโน๊ตสลิปกันนะคะ <br>
+                    <span class="text-pink-500 font-extrabold">หากลืมโน๊ตสลิปโอนมาใหม่ 0.1 พร้อมโน๊ตสลิป</span>
+                </p>
+            </div>
+
+            <div class="text-center py-1">
+                <p class="text-[11px] text-brown-400 font-bold uppercase tracking-widest mb-1">Account Name</p>
+                <p class="text-lg font-bold text-brown-600">ศศิกานต์ น้ำเขียว</p>
+            </div>
+            
+            <div class="inner-glass p-3 text-[12px] text-center border-pink-50">
+                <p class="leading-relaxed">
+                    โอนเเล้วส่งสลิปไว้ได้ในเเชทเลยค่ะ <br>
+                    <span class="text-pink-400 font-bold underline decoration-pink-200 underline-offset-4">โอนแล้วแปะโน๊ตสลิปให้ด้วยน้า</span>
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <div class="inner-glass p-3 flex items-center justify-between hover:bg-white/50 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-pink-100/50 backdrop-blur-sm text-pink-500 rounded-xl flex items-center justify-center font-bold border border-pink-200 shadow-sm">K</div>
+                        <div>
+                            <p class="text-[9px] text-brown-400 font-bold uppercase">K-Bank</p>
+                            <p class="font-bold text-brown-600 text-sm">131-1-45867-8</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('1311458678', this)" class="bounce-hover px-4 py-1.5 bg-white/80 text-pink-400 border border-pink-200 rounded-full text-[11px] font-bold shadow-sm relative overflow-hidden">
+                        คัดลอก
+                    </button>
+                </div>
+
+                <div class="inner-glass p-3 flex items-center justify-between hover:bg-white/50 transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-pink-100/50 backdrop-blur-sm text-pink-500 rounded-xl flex items-center justify-center font-bold border border-pink-200 shadow-sm">W</div>
+                        <div>
+                            <p class="text-[9px] text-brown-400 font-bold uppercase">Wallet</p>
+                            <p class="font-bold text-brown-600 text-sm">0826348896</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('0826348896', this)" class="bounce-hover px-4 py-1.5 bg-white/80 text-pink-400 border border-pink-200 rounded-full text-[11px] font-bold shadow-sm relative overflow-hidden">
+                        คัดลอก
+                    </button>
+                </div>
+
+                <div class="inner-glass p-3 flex items-center justify-between bg-pink-50/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-pink-400 text-white rounded-xl flex items-center justify-center text-sm shadow-sm">📝</div>
+                        <div>
+                            <p class="text-[9px] text-pink-400 font-bold uppercase">Copy Note</p>
+                            <p class="font-bold text-brown-500 text-[13px]">ซื้อขายกับFb:Nonioaey</p>
+                        </div>
+                    </div>
+                    <button onclick="copyText('ซื้อขายกับFb:Nonioaey', this)" class="bounce-hover px-4 py-1.5 bg-pink-400 text-white rounded-full text-[11px] font-bold shadow-md relative overflow-hidden">
+                        คัดลอก
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-4 space-y-3">
+                <p class="text-[10px] font-bold text-brown-300 tracking-widest uppercase text-center">Contact</p>
+                <div class="flex justify-center gap-4">
+                    <a href="https://www.facebook.com/profile.php?id=61554192600355" target="_blank" class="w-10 h-10 bg-white/60 text-blue-400 rounded-full flex items-center justify-center shadow-sm border border-blue-50 bounce-hover transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://line.me/ti/p/LfBtdhlrVa" target="_blank" class="w-10 h-10 bg-white/60 text-green-400 rounded-full flex items-center justify-center shadow-sm border border-green-50 bounce-hover transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.97 3.61 9.09 8.36 9.87.19.03.36-.08.36-.28v-1.5c-3.17.69-3.84-1.53-3.84-1.53-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.53-.29-5.18-1.26-5.18-5.61 0-1.24.44-2.25 1.17-3.04-.12-.28-.51-1.44.11-2.99 0 0 .95-.3 3.12 1.16a10.8 10.8 0 0 1 2.8-.38c.95.01 1.9.13 2.8.38 2.16-1.47 3.11-1.16 3.11-1.16.62 1.55.23 2.71.11 2.99.73.79 1.17 1.8 1.17 3.04 0 4.36-2.66 5.31-5.19 5.6.4.35.77 1.04.77 2.09v3.1c0 .2.17.32.36.28C20.39 21.09 24 16.97 24 12c0-5.52-4.48-10-10-10z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function createClickBubbles(btn) {
+            for (let i = 0; i < 6; i++) {
+                let bubble = document.createElement('div');
+                bubble.className = 'pop-bubble';
+                bubble.style.left = Math.random() * 80 + 10 + '%';
+                bubble.style.top = '50%';
+                btn.appendChild(bubble);
+                setTimeout(() => bubble.remove(), 600);
+            }
+        }
+
+        function copyText(text, btn) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            // เอฟเฟกต์ฟองสบู่ที่ปุ่ม
+            createClickBubbles(btn);
+
+            // เปลี่ยนคำที่ปุ่ม
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "คัดลอกสำเร็จ";
+            
+            // Toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
